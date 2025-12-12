@@ -1,0 +1,22 @@
+# Animal Detection Dataset Configuration
+# Edit paths to match your dataset structure
+
+train: dataset/images/train
+val: dataset/images/val
+test: dataset/images/test
+
+# Number of classes
+nc: 10
+
+# Class names (customize for your dataset)
+names:
+  - cat
+  - dog
+  - cow
+  - elephant
+  - horse
+  - sheep
+  - bear
+  - deer
+  - rabbit
+  - bird
