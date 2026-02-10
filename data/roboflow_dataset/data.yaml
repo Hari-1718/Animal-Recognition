@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 13
+names: ['Bird', 'Cat', 'Dog', 'Elephant', 'Pig', 'Tikus', 'bunny', 'cattle', 'cute', 'leopard', 'lion', 'rat', 'tiger']
+
+roboflow:
+  workspace: class-bmrn6
+  project: animal-detection-yolov8
+  version: 4
+  license: Public Domain
+  url: https://universe.roboflow.com/class-bmrn6/animal-detection-yolov8/dataset/4

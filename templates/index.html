@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,157 +11,332 @@
             padding: 0;
             box-sizing: border-box;
         }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #4CB8B6;
+            /* User requested color */
             min-height: 100vh;
-            color: #fff;
+            color: #2d3748;
+            overflow-x: hidden;
         }
+
+        /* Animated Background CSS */
+        .background {
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            top: 0;
+            left: 0;
+            background: #4CB8B6;
+            overflow: hidden;
+            z-index: -1;
+            /* Behind everything */
+        }
+
+        .ball {
+            position: absolute;
+            width: 20vmin;
+            height: 20vmin;
+            border-radius: 50%;
+            backface-visibility: hidden;
+            animation: move linear infinite;
+        }
+
+        @keyframes move {
+            100% {
+                transform: translate3d(0, 0, 1px) rotate(360deg);
+            }
+        }
+
+        .ball:nth-child(odd) {
+            color: #006D5B;
+        }
+
+        .ball:nth-child(even) {
+            color: #FF6F61;
+        }
+
+        .ball:nth-child(1) {
+            top: 77%;
+            left: 88%;
+            animation-duration: 40s;
+            animation-delay: -3s;
+            transform-origin: 16vw -2vh;
+            box-shadow: 40vmin 0 5.703076368487546vmin currentColor;
+        }
+
+        .ball:nth-child(2) {
+            top: 42%;
+            left: 2%;
+            animation-duration: 53s;
+            animation-delay: -29s;
+            transform-origin: -19vw 21vh;
+            box-shadow: -40vmin 0 5.17594621519026vmin currentColor;
+        }
+
+        .ball:nth-child(3) {
+            top: 28%;
+            left: 18%;
+            animation-duration: 49s;
+            animation-delay: -8s;
+            transform-origin: -22vw 3vh;
+            box-shadow: 40vmin 0 5.248179047256236vmin currentColor;
+        }
+
+        .ball:nth-child(4) {
+            top: 50%;
+            left: 79%;
+            animation-duration: 26s;
+            animation-delay: -21s;
+            transform-origin: -17vw -6vh;
+            box-shadow: 40vmin 0 5.279749632220298vmin currentColor;
+        }
+
+        .ball:nth-child(5) {
+            top: 46%;
+            left: 15%;
+            animation-duration: 36s;
+            animation-delay: -40s;
+            transform-origin: 4vw 0vh;
+            box-shadow: -40vmin 0 5.964309466052033vmin currentColor;
+        }
+
+        .ball:nth-child(6) {
+            top: 77%;
+            left: 16%;
+            animation-duration: 31s;
+            animation-delay: -10s;
+            transform-origin: 18vw 4vh;
+            box-shadow: 40vmin 0 5.178483653434181vmin currentColor;
+        }
+
+        .ball:nth-child(7) {
+            top: 22%;
+            left: 17%;
+            animation-duration: 55s;
+            animation-delay: -6s;
+            transform-origin: 1vw -23vh;
+            box-shadow: -40vmin 0 5.703026794398318vmin currentColor;
+        }
+
+        .ball:nth-child(8) {
+            top: 41%;
+            left: 47%;
+            animation-duration: 43s;
+            animation-delay: -28s;
+            transform-origin: 25vw -3vh;
+            box-shadow: 40vmin 0 5.196265905749415vmin currentColor;
+        }
+
         .container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 20px;
+            position: relative;
+            z-index: 1;
+            /* Ensure content is above background */
         }
+
         header {
             text-align: center;
             padding: 30px 0;
         }
+
         h1 {
-            font-size: 2.5rem;
+            font-size: 3rem;
             margin-bottom: 10px;
-            background: linear-gradient(90deg, #00d9ff, #00ff88);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            font-weight: 800;
         }
+
         .subtitle {
-            color: #8892b0;
-            font-size: 1.1rem;
+            color: #f0fdf4;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
         }
+
         .tabs {
             display: flex;
             justify-content: center;
             gap: 10px;
             margin: 30px 0;
         }
+
         .tab-btn {
             padding: 12px 30px;
             border: none;
-            background: rgba(255,255,255,0.1);
-            color: #fff;
+            background: #fff;
+            color: #718096;
             border-radius: 30px;
             cursor: pointer;
             font-size: 1rem;
-            transition: all 0.3s;
-        }
-        .tab-btn:hover {
-            background: rgba(255,255,255,0.2);
-        }
-        .tab-btn.active {
-            background: linear-gradient(90deg, #00d9ff, #00ff88);
-            color: #1a1a2e;
             font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
         }
+
+        .tab-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+            color: #4a5568;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+        }
+
         .tab-content {
             display: none;
         }
+
         .tab-content.active {
             display: block;
         }
+
         .upload-area {
-            background: rgba(255,255,255,0.05);
-            border: 2px dashed rgba(255,255,255,0.2);
+            background: #fff;
+            border: 2px dashed #cbd5e0;
             border-radius: 20px;
             padding: 60px;
             text-align: center;
             cursor: pointer;
             transition: all 0.3s;
             margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
         }
+
         .upload-area:hover {
-            border-color: #00d9ff;
-            background: rgba(0,217,255,0.05);
+            border-color: #2563eb;
+            background: #f8fafc;
         }
+
         .upload-area.dragover {
-            border-color: #00ff88;
-            background: rgba(0,255,136,0.1);
+            border-color: #7c3aed;
+            background: #f3f0ff;
         }
+
         .upload-icon {
             font-size: 4rem;
             margin-bottom: 20px;
+            background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
+            width: 100px;
+            height: 100px;
+            line-height: 100px;
+            border-radius: 50%;
+            margin-left: auto;
+            margin-right: auto;
         }
+
         .upload-text {
             font-size: 1.2rem;
             margin-bottom: 10px;
+            color: #2d3748;
+            font-weight: 600;
         }
+
         .upload-hint {
-            color: #8892b0;
+            color: #a0aec0;
         }
+
         #file-input {
             display: none;
         }
+
         .results-grid {
             display: grid;
             grid-template-columns: 1fr 300px;
             gap: 20px;
         }
+
         @media (max-width: 768px) {
             .results-grid {
                 grid-template-columns: 1fr;
             }
         }
+
         .image-container {
-            background: rgba(0,0,0,0.3);
-            border-radius: 15px;
+            background: #000;
+            border-radius: 20px;
             overflow: hidden;
             position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
         }
+
         .image-container img {
             width: 100%;
             display: block;
         }
+
         .sidebar {
-            background: rgba(255,255,255,0.05);
-            border-radius: 15px;
-            padding: 20px;
+            background: #fff;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
         }
+
         .sidebar h3 {
-            margin-bottom: 15px;
-            color: #00d9ff;
+            margin-bottom: 25px;
+            color: #2d3748;
+            font-size: 1.4rem;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 15px;
         }
+
         .stat-item {
             display: flex;
             justify-content: space-between;
-            padding: 10px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 12px 0;
+            border-bottom: 1px solid #edf2f7;
         }
+
         .stat-label {
-            color: #8892b0;
+            color: #718096;
+            font-weight: 500;
         }
+
         .stat-value {
             font-weight: 600;
         }
+
         .detection-list {
             margin-top: 20px;
         }
+
         .detection-item {
-            background: rgba(0,217,255,0.1);
-            border-radius: 10px;
-            padding: 12px;
+            background: #ebf8ff;
+            border-radius: 12px;
+            padding: 15px;
             margin-bottom: 10px;
+            border-left: 4px solid #4299e1;
+            transition: transform 0.2s;
         }
+
+        .detection-item:hover {
+            transform: translateX(5px);
+        }
+
         .detection-class {
-            font-weight: 600;
+            font-weight: 700;
             font-size: 1.1rem;
             text-transform: capitalize;
+            color: #2b6cb0;
         }
+
         .detection-conf {
-            color: #00ff88;
+            color: #4a5568;
             font-size: 0.9rem;
+            margin-top: 4px;
         }
+
         .webcam-container {
             text-align: center;
         }
+
         .video-wrapper {
             display: inline-block;
             position: relative;
@@ -168,20 +344,25 @@
             overflow: hidden;
             background: #000;
         }
-        #webcam-video, #webcam-result {
+
+        #webcam-video,
+        #webcam-result {
             max-width: 100%;
             width: 640px;
             border-radius: 15px;
         }
+
         #webcam-result {
             display: none;
         }
+
         .webcam-controls {
             margin-top: 20px;
             display: flex;
             justify-content: center;
             gap: 15px;
         }
+
         .btn {
             padding: 12px 30px;
             border: none;
@@ -189,55 +370,70 @@
             font-size: 1rem;
             cursor: pointer;
             transition: all 0.3s;
-        }
-        .btn-primary {
-            background: linear-gradient(90deg, #00d9ff, #00ff88);
-            color: #1a1a2e;
             font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
-        .btn-secondary {
-            background: rgba(255,255,255,0.1);
+
+        .btn-primary {
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
             color: #fff;
         }
+
+        .btn-secondary {
+            background: #fff;
+            color: #4a5568;
+            border: 1px solid #e2e8f0;
+        }
+
         .btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(0,217,255,0.3);
+            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.3);
         }
+
         .btn:disabled {
             opacity: 0.5;
             cursor: not-allowed;
             transform: none;
         }
+
         .loading {
             display: none;
             text-align: center;
             padding: 40px;
         }
+
         .loading.active {
             display: block;
         }
+
         .spinner {
             width: 50px;
             height: 50px;
-            border: 3px solid rgba(255,255,255,0.1);
-            border-top-color: #00d9ff;
+            border: 3px solid #e2e8f0;
+            border-top-color: #2563eb;
             border-radius: 50%;
             animation: spin 1s linear infinite;
             margin: 0 auto 20px;
         }
+
         @keyframes spin {
-            to { transform: rotate(360deg); }
+            to {
+                transform: rotate(360deg);
+            }
         }
+
         .placeholder {
             text-align: center;
             padding: 60px;
-            color: #8892b0;
+            color: #a0aec0;
         }
+
         .placeholder-icon {
             font-size: 4rem;
             margin-bottom: 20px;
             opacity: 0.5;
         }
+
         .no-detections {
             text-align: center;
             padding: 20px;
@@ -245,7 +441,19 @@
         }
     </style>
 </head>
+
 <body>
+    <div class="background">
+        <span class="ball"></span>
+        <span class="ball"></span>
+        <span class="ball"></span>
+        <span class="ball"></span>
+        <span class="ball"></span>
+        <span class="ball"></span>
+        <span class="ball"></span>
+        <span class="ball"></span>
+    </div>
+
     <div class="container">
         <header>
             <h1>Animal Detection</h1>
@@ -257,6 +465,18 @@
             <button class="tab-btn" data-tab="webcam">Webcam</button>
         </div>
 
+        <div class="model-selection" style="text-align: center; margin-bottom: 20px;">
+            <label style="margin-right: 20px; font-size: 1.1rem; cursor: pointer;">
+                <input type="radio" name="model_type" value="combined" checked> <b>Hybrid (Best Accuracy)</b>
+            </label>
+            <label style="margin-right: 20px; font-size: 1.1rem; cursor: pointer;">
+                <input type="radio" name="model_type" value="detection"> General Detection
+            </label>
+            <label style="font-size: 1.1rem; cursor: pointer;">
+                <input type="radio" name="model_type" value="custom"> Custom Farm Model
+            </label>
+        </div>
+
         <div id="upload-tab" class="tab-content active">
             <div class="upload-area" id="upload-area">
                 <div class="upload-icon">📷</div>
@@ -264,7 +484,7 @@
                 <p class="upload-hint">Supports JPG, PNG, WebP (max 16MB)</p>
             </div>
             <input type="file" id="file-input" accept="image/*">
-            
+
             <div class="loading" id="upload-loading">
                 <div class="spinner"></div>
                 <p>Analyzing image...</p>
@@ -326,7 +546,7 @@
     <script>
         const tabBtns = document.querySelectorAll('.tab-btn');
         const tabContents = document.querySelectorAll('.tab-content');
-        
+
         tabBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 tabBtns.forEach(b => b.classList.remove('active'));
@@ -372,6 +592,9 @@
             const formData = new FormData();
             formData.append('image', file);
 
+            const modelType = document.querySelector('input[name="model_type"]:checked').value;
+            formData.append('model_type', modelType);
+
             try {
                 const response = await fetch('/upload', {
                     method: 'POST',
@@ -386,7 +609,7 @@
                     document.getElementById('result-image').src = data.image;
                     document.getElementById('inference-time').textContent = data.inference_time + ' ms';
                     document.getElementById('detection-count').textContent = data.detections.length;
-                    
+
                     const detectionList = document.getElementById('detection-list');
                     if (data.detections.length === 0) {
                         detectionList.innerHTML = '<div class="no-detections">No objects detected</div>';
@@ -398,7 +621,7 @@
                             </div>
                         `).join('');
                     }
-                    
+
                     uploadResults.style.display = 'block';
                 }
             } catch (error) {
@@ -414,15 +637,15 @@
         const startBtn = document.getElementById('start-webcam');
         const toggleBtn = document.getElementById('toggle-detection');
         const stopBtn = document.getElementById('stop-webcam');
-        
+
         let stream = null;
         let detecting = false;
         let lastFrameTime = 0;
 
         startBtn.addEventListener('click', async () => {
             try {
-                stream = await navigator.mediaDevices.getUserMedia({ 
-                    video: { width: 640, height: 480 } 
+                stream = await navigator.mediaDevices.getUserMedia({
+                    video: { width: 640, height: 480 }
                 });
                 video.srcObject = stream;
                 video.style.display = 'block';
@@ -470,21 +693,26 @@
             canvas.height = video.videoHeight || 480;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(video, 0, 0);
-            
+
             const imageData = canvas.toDataURL('image/jpeg', 0.8);
 
             try {
+                const modelType = document.querySelector('input[name="model_type"]:checked').value;
+
                 const response = await fetch('/webcam', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ image: imageData })
+                    body: JSON.stringify({
+                        image: imageData,
+                        model_type: modelType
+                    })
                 });
                 const data = await response.json();
 
                 if (!data.error) {
                     webcamResult.src = data.image;
                     document.getElementById('webcam-inference').textContent = data.inference_time + ' ms';
-                    
+
                     const now = Date.now();
                     if (lastFrameTime > 0) {
                         const fps = 1000 / (now - lastFrameTime);
@@ -514,4 +742,5 @@
         }
     </script>
 </body>
+
 </html>

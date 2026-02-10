@@ -1,0 +1,10 @@
+# Custom Dataset Configuration for User's Data
+path: C:/Users/harip/OneDrive/Documents/Custom Office Templates/Downloads/Animal-Sense-AI/Animal-Sense-AI/data/Animal detection yolov8.v4i.yolov8
+
+train: train/images
+val: test/images  # Using test as val since valid folder is missing
+test: test/images
+
+# Classes
+nc: 13
+names: ['Bird', 'Cat', 'Dog', 'Elephant', 'Pig', 'Tikus', 'bunny', 'cattle', 'cute', 'leopard', 'lion', 'rat', 'tiger']
